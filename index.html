@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Match - School Hub</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo"><i class="fa-solid fa-microchip"></i> Smart Match</div>
+            <ul class="nav-links">
+                <li class="active" onclick="showView('dashboard', this)"><i class="fa-solid fa-gauge"></i> Dashboard</li>
+                <li onclick="showView('teachers', this)"><i class="fa-solid fa-user-tie"></i> Teachers & Match</li>
+                <li onclick="showView('schedule', this)"><i class="fa-solid fa-calendar-alt"></i> Schedule</li>
+                <li onclick="showView('requests', this)"><i class="fa-solid fa-bell"></i> Requests</li>
+            </ul>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- 1. DASHBOARD VIEW -->
+            <section id="dashboard-view" class="view active">
+                <h2>Dashboard Overview</h2>
+                <p class="subtitle">Welcome back, Admin. Here is today's summary of absences.</p>
+                
+                <div class="stats-grid">
+                    <div class="stat-card"><h3>35</h3><p>Total Staff</p></div>
+                    <div class="stat-card"><h3>33</h3><p>Available</p></div>
+                    <div class="stat-card urgent"><h3 id="absenceCount">2</h3><p>Absences Today</p></div>
+                </div>
+
+                <h3>Pending Absences Requiring Coverage:</h3>
+
+                <div id="absencesContainer">
+                    <!-- Absence Card 1: Mr. Ahmed -->
+                    <div class="absence-alert-card" id="absence-1">
+                        <div class="absence-info">
+                            <h4><i class="fa-solid fa-triangle-exclamation"></i> Mr. Ahmed (Mathematics)</h4>
+                            <p>Grade 10A • Period 3 <span class="badge-pending" id="status-1">Pending Coverage</span></p>
+                        </div>
+                        <button class="btn-primary" onclick="runMatch('Mr. Ahmed', 'Mathematics', 'Grade 10A', 'Period 3', 'Ms. Sara', 'absence-1', 'status-1')">Run Smart Match</button>
+                    </div>
+
+                    <!-- Absence Card 2: Ms. Layla -->
+                    <div class="absence-alert-card" id="absence-2">
+                        <div class="absence-info">
+                            <h4><i class="fa-solid fa-triangle-exclamation"></i> Ms. Layla (Physics)</h4>
+                            <p>Grade 11B • Period 5 <span class="badge-pending" id="status-2">Pending Coverage</span></p>
+                        </div>
+                        <button class="btn-primary" onclick="runMatch('Ms. Layla', 'Physics', 'Grade 11B', 'Period 5', 'Mr. Omar', 'absence-2', 'status-2')">Run Smart Match</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. TEACHERS & MATCH VIEW -->
+            <section id="teachers-view" class="view">
+                <h2>Smart Match Results</h2>
+                <p class="subtitle">System analyzed schedules and found the best available substitute.</p>
+                
+                <div class="match-box">
+                    <div class="match-header">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> <strong>Coverage Details for: <span id="absentTeacherName" style="color: var(--accent-blue);">--</span></strong>
+                    </div>
+                    <div class="match-body">
+                        <div class="teacher-info">
+                            <i class="fa-solid fa-user-graduate avatar-icon"></i>
+                            <div>
+                                <h4 id="bestMatchName">--</h4>
+                                <p id="matchDetails">Available during required period • Matching subject specialization</p>
+                            </div>
+                        </div>
+                        <button class="btn-primary" onclick="confirmAssignment()">Confirm Assignment</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. SCHEDULE VIEW -->
+            <section id="schedule-view" class="view">
+                <h2>Master School Schedule</h2>
+                <p class="subtitle">Weekly overview of periods and classes.</p>
+                <div class="content-box">
+                    <table class="schedule-table">
+                        <thead>
+                            <tr>
+                                <th>Period</th>
+                                <th>Grade 9</th>
+                                <th>Grade 10A</th>
+                                <th>Grade 11B</th>
+                                <th>Grade 12</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Period 1</td>
+                                <td>Physics (Mr. Omar)</td>
+                                <td>Math (Mr. Ahmed)</td>
+                                <td>English (Ms. Mona)</td>
+                                <td>Chemistry (Mr. Khaled)</td>
+                            </tr>
+                            <tr>
+                                <td>Period 2</td>
+                                <td>Arabic (Mr. Ali)</td>
+                                <td>Chemistry (Mr. Khaled)</td>
+                                <td>Physics (Ms. Layla)</td>
+                                <td>Math (Mr. Omar)</td>
+                            </tr>
+                            <tr class="highlight-row">
+                                <td>Period 3</td>
+                                <td>History (Mr. Ziad)</td>
+                                <td class="alert-cell" id="sched-cell-1">Math (Mr. Ahmed - <span class="badge-pending">Pending</span>)</td>
+                                <td>Arabic (Mr. Ali)</td>
+                                <td>English (Ms. Mona)</td>
+                            </tr>
+                            <tr>
+                                <td>Period 4</td>
+                                <td>English (Ms. Mona)</td>
+                                <td>Biology (Dr. Hoda)</td>
+                                <td>Math (Mr. Omar)</td>
+                                <td>Physics (Ms. Layla)</td>
+                            </tr>
+                            <tr class="highlight-row">
+                                <td>Period 5</td>
+                                <td>Geography (Mr. Samer)</td>
+                                <td>English (Ms. Mona)</td>
+                                <td class="alert-cell" id="sched-cell-2">Physics (Ms. Layla - <span class="badge-pending">Pending</span>)</td>
+                                <td>History (Mr. Ziad)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 4. REQUESTS VIEW -->
+            <section id="requests-view" class="view">
+                <h2>Leave & Swap Requests</h2>
+                <p class="subtitle">Approved leaves that generated today's absences.</p>
+                <div class="content-box">
+                    <ul class="request-list">
+                        <li><span>Mr. Ahmed - Medical Leave (Approved)</span> <span class="badge-approved">Processed</span></li>
+                        <li><span>Ms. Layla - Personal Leave (Approved)</span> <span class="badge-approved">Processed</span></li>
+                    </ul>
+                </div>
+            </section>
+
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
